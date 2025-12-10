@@ -1,0 +1,10 @@
+from ubuntu:24.04 AS app
+
+FROM pwn.red/jail
+
+COPY --from=app / /srv
+
+COPY main /srv/app/run
+COPY flag libc.so.6 ld-linux-x86-64.so.2 /srv/app/
+
+RUN chmod +x /srv/app/run
